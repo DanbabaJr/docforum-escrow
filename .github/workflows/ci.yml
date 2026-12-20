@@ -50,6 +50,10 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
+      - name: Test Markdown link checker
+        run: node --test scripts/check-markdown-links.test.mjs
+      - name: Check tracked Markdown links and heading anchors
+        run: node scripts/check-markdown-links.mjs
       # No install step: the verifier test uses a stubbed Stellar CLI and this
       # script's own copy of build-wasm.sh. The indexer's network tests run in
       # the `indexer` job through vitest.
